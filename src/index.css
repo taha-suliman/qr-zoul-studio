@@ -1,0 +1,139 @@
+@import '@fontsource-variable/figtree/wght.css';
+@import '@fontsource-variable/bricolage-grotesque/wght.css';
+/* Arabic faces: unicode-range subsetting means they only download when Arabic text is shown. */
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
+@import '@fontsource-variable/alexandria/wght.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  ::selection {
+    background: #ffe48f;
+    color: #0d1524;
+  }
+  .font-display {
+    font-optical-sizing: auto;
+  }
+  /* Arabic: joined letters must not be tracked, and need more line height. */
+  html[dir='rtl'] * {
+    letter-spacing: normal !important;
+  }
+  html[dir='rtl'] body {
+    line-height: 1.7;
+  }
+  html[dir='rtl'] .font-display {
+    font-optical-sizing: none;
+  }
+}
+
+@layer components {
+  /* Checkerboard shows transparent areas in the preview. */
+  .checker {
+    background-color: #fff;
+    background-image:
+      linear-gradient(45deg, #eef1f5 25%, transparent 25%),
+      linear-gradient(-45deg, #eef1f5 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #eef1f5 75%),
+      linear-gradient(-45deg, transparent 75%, #eef1f5 75%);
+    background-size: 18px 18px;
+    background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+  }
+
+  .range {
+    @apply h-5 w-full cursor-pointer appearance-none bg-transparent;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(to right, #0d1524 var(--pct), #d7dee8 var(--pct));
+  }
+  .range::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: #d7dee8;
+  }
+  .range::-moz-range-progress {
+    height: 4px;
+    border-radius: 999px;
+    background: #0d1524;
+  }
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    margin-top: -7px;
+    height: 18px;
+    width: 18px;
+    border-radius: 999px;
+    background: #fff;
+    border: 2px solid #0d1524;
+    box-shadow: 0 1px 3px rgba(13, 21, 36, 0.25);
+  }
+  .range::-moz-range-thumb {
+    height: 14px;
+    width: 14px;
+    border-radius: 999px;
+    background: #fff;
+    border: 2px solid #0d1524;
+  }
+  .range:focus-visible {
+    outline: none;
+  }
+  .range:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px rgba(31, 168, 240, 0.45);
+  }
+  .range:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 4px rgba(31, 168, 240, 0.45);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd3df transparent;
+  }
+
+  .legal h2 {
+    @apply mb-2 mt-9 font-display text-[21px] font-semibold tracking-[-0.01em] text-ink;
+  }
+  .legal p {
+    @apply text-[16px] leading-[1.7] text-[#3C4659];
+  }
+}
+
+@layer utilities {
+  .animate-fade {
+    animation: fade-in 180ms ease-out;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
